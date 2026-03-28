@@ -1,0 +1,15 @@
+#include"../header.h"
+#include"../declare.h"
+
+
+int main()
+{
+#ifdef DEBUG
+	printf("%s Begin\n",__FILE__);
+#endif
+#ifdef DEBUG
+	printf("%s End\n",__FILE__);
+#endif
+	return 0;
+
+}

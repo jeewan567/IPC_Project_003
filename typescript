@@ -1,0 +1,194 @@
+Script started on 2026-03-08 12:23:09+05:30 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="102" LINES="26"]
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003[00m$ exitvim process_client.c exit[K[Kcd script/
+[?2004l[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ ls
+[?2004l[0m[01;32mclean.sh[0m         [01;32mclient_run.sh[0m  [01;32mmainMenu.sh[0m  [01;32mserver_build.sh[0m  [01;32mvendor_build.sh[0m
+[01;32mclient_build.sh[0m  [01;32mexitscript.sh[0m  [01;32mmain.sh[0m      [01;32mserver_run.sh[0m
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ main.s[K[K[K[K[K[K./main.sh 
+[?2004l___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+1
+build server begin
+make: Entering directory '/home/rohit/IPC_Project_003/Server'
+gcc -c -Wextra -Wall -DDEBUG process_client.c
+gcc -o server ./exit.o ./infra.o ./init.o ./process_client.o ./server.o -DDEBUG
+make: Leaving directory '/home/rohit/IPC_Project_003/Server'
+server build Successfully
+buildserver end
+___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+2
+build_cli server begin
+make: Entering directory '/home/rohit/IPC_Project_003/Client'
+ls: cannot access './*.h': No such file or directory
+gcc -o client ./client.o -DDEBUG
+make: Leaving directory '/home/rohit/IPC_Project_003/Client'
+Client build Successfully
+buildserver end
+___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+3
+build_vendor  begin
+make: Entering directory '/home/rohit/IPC_Project_003/vendors'
+ls: cannot access './*.h': No such file or directory
+make: 'adder' is up to date.
+make: Leaving directory '/home/rohit/IPC_Project_003/vendors'
+vendor build Successfully
+buildserver end
+___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+4
+run_server begin
+mv: cannot stat 'serverfifo': No such file or directory
+server.c Begin
+init.c Begin
+init.c End
+infra.c Begin
+infra.c pipe created
+infra.c fifo created
+infra.c message Queue is Creted
+infra.c shared memory is Creted
+infra.c shared memory is attached
+infra.c SemaPhore Created
+infra.c SemaPhore Initilized
+infra.c Thread Semaphore Created
+infra.c End
+server.c pthread created in server
+process_client.c Begin
+process_client.c going to open fifo
+process_client.c opened fifo:5
+process_client.c opeing fifo for reading
+process_client.c 16 bytes read in fifo
+Welcome in Child
+Welcome in adder:+
+server.c pthread created in server
+read fd:3
+process_client.c Begin
+process_client.c going to open fifo
+adder.c Begin
+argc:2
+rd:3
+adder.c End
+welcome in Parent
+process_client.c End
+^C
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ ./main.sh 
+[?2004l___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+1
+build server begin
+make: Entering directory '/home/rohit/IPC_Project_003/Server'
+gcc -o server ./exit.o ./infra.o ./init.o ./process_client.o ./server.o -DDEBUG
+make: Leaving directory '/home/rohit/IPC_Project_003/Server'
+server build Successfully
+buildserver end
+___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+3
+build_vendor  begin
+make: Entering directory '/home/rohit/IPC_Project_003/vendors'
+ls: cannot access './*.h': No such file or directory
+gcc -c -Wextra -Wall -DDEBUG adder.c
+gcc -o adder ./adder.o -DDEBUG
+make: Leaving directory '/home/rohit/IPC_Project_003/vendors'
+vendor build Successfully
+buildserver end
+___Main Menu___
+0. exit project
+1. build server
+2. build client
+3. build vendors
+4. run server
+5. run client
+_________________
+entre your choise
+4
+run_server begin
+mv: cannot stat 'serverfifo': No such file or directory
+server.c Begin
+init.c Begin
+init.c End
+infra.c Begin
+infra.c pipe created
+infra.c fifo created
+infra.c message Queue is Creted
+infra.c shared memory is Creted
+infra.c shared memory is attached
+infra.c SemaPhore Created
+infra.c SemaPhore Initilized
+infra.c Thread Semaphore Created
+infra.c End
+server.c pthread created in server
+process_client.c Begin
+process_client.c going to open fifo
+process_client.c opened fifo:5
+process_client.c opeing fifo for reading
+process_client.c 16 bytes read in fifo
+server.c pthread created in server
+process_client.c Begin
+process_client.c going to open fifo
+Welcome in Child
+Welcome in adder:+
+read fd:3
+adder.c Begin
+argc:2
+rd:3
+argv[0]:adder
+adder.c End
+welcome in Parent
+process_client.c End
+^C
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ ls
+[?2004l[0m[01;32mclean.sh[0m         [01;32mclient_run.sh[0m  [01;32mmainMenu.sh[0m  [01;32mserver_build.sh[0m  [01;32mvendor_build.sh[0m
+[01;32mclient_build.sh[0m  [01;32mexitscript.sh[0m  [01;32mmain.sh[0m      [01;32mserver_run.sh[0m
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ ls
+[?2004l[0m[01;32mclean.sh[0m         [01;32mclient_run.sh[0m  [01;32mmainMenu.sh[0m  [01;32mserver_build.sh[0m  [01;32mvendor_build.sh[0m
+[01;32mclient_build.sh[0m  [01;32mexitscript.sh[0m  [01;32mmain.sh[0m      [01;32mserver_run.sh[0m
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ s[Kls
+[?2004l[0m[01;32mclean.sh[0m         [01;32mclient_run.sh[0m  [01;32mmainMenu.sh[0m  [01;32mserver_build.sh[0m  [01;32mvendor_build.sh[0m
+[01;32mclient_build.sh[0m  [01;32mexitscript.sh[0m  [01;32mmain.sh[0m      [01;32mserver_run.sh[0m
+[?2004h]0;rohit@rohit-laptop: ~/IPC_Project_003/script[01;32mrohit@rohit-laptop[00m:[01;34m~/IPC_Project_003/script[00m$ ei[Kxit
+[?2004lexit
+
+Script done on 2026-03-08 12:28:21+05:30 [COMMAND_EXIT_CODE="0"]
