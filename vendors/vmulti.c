@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
 		perror("read");
 		exit(EXIT_FAILURE);
 	}
-	printf("Vendor read %d  bytes data through pipe\n",rfd);
+	printf("%s Vendor read %d  bytes data through pipe\n",__FILE__,rfd);
 /*
 #ifdef DEBUG
 	printf("pid:%d\n",req.cpid);
@@ -37,7 +37,8 @@ int main(int argc, char *argv[])
 	printf("oper:%c\n",req.oper);
 #endif
 */
-	key_t key=ftok(shmId,66);
+//	key_t key=ftok(shmId,66);
+	key_t key=66;
         smkey=shmget(key,sizeof(Result),0666|IPC_CREAT);
         if(smkey < 0)
         {
@@ -66,10 +67,10 @@ int main(int argc, char *argv[])
 	}
 */
 	res=(Result*)smptr;
-	if(req.oper=='+')
+	if(req.oper=='*')
 	{
 		res->cpid=req.cpid;
-		res->result=req.opr1+req.opr2;
+		res->result=req.opr1*req.opr2;
 	}
 /*
 #ifdef DEBUG

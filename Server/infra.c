@@ -61,7 +61,8 @@ void* infra_server(void*)
 #ifdef DEBUG
 	printf("%s fifo created\n",__FILE__);
 #endif
-	key_t key = ftok(msgId,55);
+	//key_t key = ftok(msgId,55);
+	key_t key = 55;
 	s_infra->MSGQ=msgget(key,0666|IPC_CREAT);
 	if(s_infra->MSGQ < 0)
 	{
@@ -76,7 +77,8 @@ void* infra_server(void*)
 #ifdef DEBUG
 	printf("%s message Queue is Creted\n",__FILE__);
 #endif
-	key=ftok(shmId,66);
+	//key=ftok(shmId,66);
+	key=66;
 	s_infra->SHMQ=shmget(key,sizeof(Result),0666|IPC_CREAT);
 	if(s_infra->SHMQ < 0)
 	{
@@ -105,7 +107,8 @@ void* infra_server(void*)
 #ifdef DEBUG
 	printf("%s shared memory is attached\n",__FILE__);
 #endif
-	key = ftok(shmId,55);
+	//key = ftok(shmId,77);
+	key = 77;
 	s_infra->psem=semget(key,4,0666|IPC_CREAT);
 	if(s_infra->psem==-1)
 	{

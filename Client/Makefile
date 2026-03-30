@@ -9,18 +9,18 @@ src_files= $(shell ls ./*.c)
 	
 obj_files= $(src_files:.c=.o)
 
-client: $(obj_files)
-	$(CC) -o client $(obj_files) $(DF)
+cadder: $(obj_files)
+	$(CC) -o cadder $(obj_files) $(DF)
 
 %.o: %.c $(shell ls ./*.h)
 	$(CC) $(CF) $(DF) $<
 
 move:
-	mv client ../
+	mv cadder ../
 
 clean:
 	rm *.o
-	rm client
+	rm cadder
 	clear
 
 run:

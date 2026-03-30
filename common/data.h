@@ -23,6 +23,7 @@ typedef struct Request
 typedef struct result
 {
 	pid_t cpid;
+	long mttype;
 	float result;
 	
 }Result;

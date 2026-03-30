@@ -43,11 +43,13 @@ void* myfunction(void *arg)
 #ifdef DEBUG
 	printf("%s %d bytes read in fifo\n",__FILE__,rfd);
 #endif
+	
 	if(sem_post(&c_infra->tesem)==-1)
 	{
 		perror("sem_post");
 		(*afp[0])((void*)"failure");
 	}
+	
 	fret=fork();
 	switch(fret)
 	{
@@ -57,31 +59,36 @@ void* myfunction(void *arg)
 			break;
 
 		case 0:
+			sleep(2);
 			printf("Welcome in Child\n");
+			printf("read fd:%d\n",c_infra->pipefd[0]);
+			sprintf(buff,"%d\n",c_infra->pipefd[0]);
 			switch(c_req.oper)
 			{
 	
 				case '+':
 					printf("Welcome in adder:%c\n",c_req.oper);
-					printf("read fd:%d\n",c_infra->pipefd[0]);
-					sprintf(buff,"%d\n",c_infra->pipefd[0]);
-					execl("../adder","adder",buff,NULL);
+					execl("../vadder","vadder",buff,NULL);
 					break;
 
 				case '-':
 					printf("Welcome in Sub:%c\n",c_req.oper);
+					execl("../vsub","vsub",buff,NULL);
 					break;
 
 				case '*':
 					printf("Welcome in Multiply:%c\n",c_req.oper);
+					execl("../vmulti","vmulti",buff,NULL);
 					break;
 		
 				case '/':
 					printf("Welcome in devide:%c\n",c_req.oper);
+					execl("../vdivide","vdivide",buff,NULL);
 					break;
 
 				case '%':
 					printf("Welcome in modules:%c\n",c_req.oper);
+					execl("../vmodule","vmodule",buff,NULL);
 					break;
 
 				default:
@@ -99,11 +106,10 @@ void* myfunction(void *arg)
 				(*afp[0])((void*)"failure");
 			}
 			printf("Parent wrote %d bytes\n",wret);
-					
 			break;
 			
 	}
-	
+	sleep(10);
 		
 #ifdef DEBUG
 	printf("%s End\n",__FILE__);
